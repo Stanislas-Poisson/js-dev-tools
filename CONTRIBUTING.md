@@ -56,6 +56,25 @@ Reserved to the maintainer. Tags are plain `X.Y.Z`, signed, and made on `main` o
 
 ---
 
+## Documentation site
+
+The site lists every setting of every tool: its value, what it does, why the package chose it, and the file that sets it. It is **generated** from the configuration files, so nothing is copied by hand and a page cannot drift from the code. `tests/docs.test.js` fails when it does.
+
+| Where | What |
+| :--- | :--- |
+| `docs/scripts/extract.mjs` | Reads the configuration files and the tools themselves, and writes the pages. |
+| `docs/data/reasons.json` | The reason why the package chose a setting. **This is the file to edit** to explain a choice. |
+| `docs/data/intros.json` | The paragraph that opens the page of each tool. |
+| `docs/data/annotations.json` | Names the groups that a long list is made of, so that each group gets a comment. |
+
+- A reason is written as `tool.setting`, for example `eslint.eqeqeq`. A rule that a layer sets only for some files is written `eslint.no-console [files of the layer]`. A reason for a setting that does not exist makes the build fail.
+- Write the reason where the choice is made: in the same commit as the setting.
+- Try the site: in the Node image, `cd docs && npm ci && npm run build`, then serve `docs/dist`.
+- `docs/scripts/publish.sh` builds the site of every released version from its own tag, and of `main` as `next`; the latest is the root of the site. The `Docs` workflow runs it after each release. A tag without `docs/package.json` predates the documentation and is skipped.
+- The pages, the assets and `docs/node_modules` are not committed, and `docs/` is not published to npm.
+
+---
+
 ## Dependencies held back
 
 Some dependencies stay on an older version because another package does not accept the new one yet. They are listed in one place, the [dependency policy](https://gitlab.com/zairakai/dependency-policy) (`node.json`), with the reason and the condition that lifts the block. Nothing is written here by hand:

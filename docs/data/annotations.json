@@ -1,0 +1,3 @@
+{
+  "stylelint.order/properties-order": { "module": "config/stylelint.config.js", "groups": "propertyGroups" }
+}

@@ -7,13 +7,15 @@ const root = new URL('../', import.meta.url)
 const manifest = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'))
 
 describe('the published package', () => {
-  const { files } = JSON.parse(
+  // npm 11 prints an array, npm 12 an object keyed by the name of the package
+  const packed = JSON.parse(
     execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }),
-  )[0]
+  )
+  const { files } = Array.isArray(packed) ? packed[0] : packed[manifest.name]
   const paths = files.map((file) => file.path)
 
   it('holds the configuration, the stubs, the README and the license', () => {

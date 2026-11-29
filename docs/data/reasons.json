@@ -1,0 +1,22 @@
+{
+  "prettier.semi": "One of the two choices that differ from the defaults of Prettier. Everything else stays at the default (the width of the Google JavaScript Style Guide), so there is nothing to keep in step with a tool that is already right.",
+  "prettier.singleQuote": "One of the two choices that differ from the defaults of Prettier. Everything else stays at the default (the width of the Google JavaScript Style Guide), so there is nothing to keep in step with a tool that is already right.",
+  "prettier.overrides (*.json, *.jsonc, package.json).trailingComma": "JSON does not allow trailing commas.",
+  "vitest.test.coverage.include": "Every source file counts, tested or not: a file that no test imports must lower the coverage.",
+  "eslint.yoda": "No yoda comparisons, the default of ESLint. The templates of Vue are checked too, since the rule only reads the script.",
+  "eslint.no-unused-vars": "A variable or an argument that is unused on purpose is silenced with a name that starts with an underscore.",
+  "eslint.no-console": "Prevents a console.log left in the code. warn, error, info and debug stay allowed.",
+  "eslint.no-console [**/*.test.{js,ts}, **/*.spec.{js,ts}, **/tests/**/*]": "Test files run in Node.js.",
+  "eslint.no-console [**/*.config.{js,ts}, **/.*rc.{js,ts}]": "Configuration files run in Node.js.",
+  "eslint.eqeqeq": "No loose equality, except to compare with null.",
+  "eslint.prefer-const": "Immutable bindings by default.",
+  "eslint.no-var": "Always let or const.",
+  "eslint.prefer-template": "Template literals over concatenation.",
+  "eslint.sort-imports": "Only the members of an import are sorted: the order of the declarations is left to Prettier and its organize-imports plugin.",
+  "eslint.vue/multi-word-component-names": "A name of one word is valid.",
+  "eslint.vue/component-name-in-template-casing": "A component is written in PascalCase in the templates.",
+  "eslint.@typescript-eslint/prefer-nullish-coalescing [**/*.ts, **/*.tsx, **/*.vue]": "?? over || to check for null or undefined. A Boolean OR is not the same operation: ?? only falls through on null or undefined, so `false ?? true` stays false where `false || true` is true. Forcing ?? on a boolean would silently break the logic that relies on an explicit false.",
+  "eslint.@typescript-eslint/prefer-optional-chain [**/*.ts, **/*.tsx, **/*.vue]": "?. over a manual check for null.",
+  "stylelint.order/order": "Only what is safe to move is ordered. The control directives (@if, @each...) set variables and emit declarations in place, and a custom property can override what a mixin emits, so the rest keeps the order of the author: the fix would otherwise change the compiled CSS.",
+  "stylelint.order/properties-order": "The properties that are not listed go last, in alphabetical order. The sides of a box follow the order of the CSS shorthands (clockwise: top, right, bottom, left); the logical ones come after, the block axis before the inline axis and the start before the end."
+}

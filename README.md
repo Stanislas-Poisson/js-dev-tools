@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/js-dev-tools/main/assets/icon.png" alt="JS Dev Tools" width="160">
+  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/js-dev-tools/main/assets/banner.png" alt="JS Dev Tools: the quality tools of the JavaScript and TypeScript projects" width="720">
 </p>
 
 # JS Dev Tools

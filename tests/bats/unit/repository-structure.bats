@@ -96,9 +96,8 @@ setup() {
 # README
 # ================
 
-@test "the README shows the icon, not the banner" {
-  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/icon.png"
-  assert_file_not_contains "${PROJECT_ROOT}/README.md" "banner"
+@test "the README shows the banner at the top" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
 }
 
 @test "the README folds its long sections in details" {

@@ -131,8 +131,9 @@ setup() {
 # Settings that must stay
 # ================
 
-@test ".editorconfig sets no line length except the 80 columns of JavaScript, TypeScript and Vue" {
-  assert_file_contains "${PROJECT_ROOT}/.editorconfig" "[*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}]"
+@test ".editorconfig sets no line length except the 80 columns of JavaScript and of the shell files" {
+  assert_file_contains "${PROJECT_ROOT}/.editorconfig" "[*.{js,mjs}]"
+  assert_file_contains "${PROJECT_ROOT}/.editorconfig" "[*.{bash,bats,sh}]"
   assert_file_not_contains "${PROJECT_ROOT}/.editorconfig" "max_line_length = 120"
 }
 

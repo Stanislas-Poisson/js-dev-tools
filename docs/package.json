@@ -1,0 +1,16 @@
+{
+  "name": "js-dev-tools-docs",
+  "private": true,
+  "type": "module",
+  "description": "The documentation site of @stanislas-poisson/js-dev-tools, generated from the configuration of the package.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/generate.mjs && astro build",
+    "dev": "node scripts/generate.mjs && astro dev"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "shiki": "4.6.0"
+  }
+}

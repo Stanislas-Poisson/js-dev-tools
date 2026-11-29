@@ -127,6 +127,29 @@ setup() {
   done
 }
 
+# Documentation site
+# ================
+
+@test "the documentation site has its generator, its data and its publication script" {
+  for file in docs/package.json docs/package-lock.json docs/astro.config.mjs docs/scripts/extract.mjs docs/scripts/generate.mjs \
+    docs/scripts/publish.sh docs/data/reasons.json docs/data/intros.json docs/data/annotations.json docs/src/components/VersionSelect.astro; do
+    assert_file_exists "${PROJECT_ROOT}/${file}"
+  done
+}
+
+@test "the documentation is published to GitHub Pages after a release" {
+  assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "workflows: [Release]"
+  assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "bash docs/scripts/publish.sh"
+  assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "DOCS_SITE_ROOT: /js-dev-tools/"
+}
+
+@test "the generated pages and assets of the documentation are not committed, nor published to npm" {
+  assert_file_contains "${PROJECT_ROOT}/.gitignore" "/docs/src/content/docs/"
+  assert_file_contains "${PROJECT_ROOT}/.gitignore" "/docs/node_modules/"
+  assert_file_contains "${PROJECT_ROOT}/.gitattributes" "/docs export-ignore"
+  assert_file_not_contains "${PROJECT_ROOT}/package.json" '"docs/"'
+}
+
 # Settings that must stay
 # ================
 

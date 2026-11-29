@@ -123,7 +123,7 @@ Add the rules of the project to the copied file (see [Use](#use)). An ignore fil
 
 | Tool | Main settings |
 | :--- | :--- |
-| Prettier | 80 columns (its default), 2 spaces, no semicolons, single quotes, trailing commas everywhere (none in JSON), `.vue` script and style not indented |
+| Prettier | 80 columns (its default), 2 spaces, no semicolons, single quotes, trailing commas everywhere (none in JSON), `.vue` script and style not indented; plugins sort the imports and format Blade and PHP files |
 | ESLint | Recommended rules, Vue and TypeScript rules, no yoda conditions; the format is left to Prettier |
 | Stylelint | Standard SCSS, Vue and HTML rules; properties in a fixed order (positioning, layout, box model, typography, visual, animations, miscellaneous; sides clockwise, then block before inline), the others last in alphabetical order. A project changes the order with `createStylelintConfig` (see the [handbook][handbook-configs]) |
 | Vitest | No globals (import `describe`, `it` and `expect` from `vitest`), reports in `coverage/`, 75 % minimum of coverage and 90 % as the good level |

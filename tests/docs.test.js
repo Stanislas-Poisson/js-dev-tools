@@ -15,6 +15,24 @@ describe('the documentation of the package', async () => {
     expect(site.package).toBe('@stanislas-poisson/js-dev-tools')
   })
 
+  it('says who made the package and where it lives, without the email of the author', () => {
+    expect(site.repository).toBe(
+      'https://github.com/Stanislas-Poisson/js-dev-tools',
+    )
+    expect(site.npm).toBe(
+      'https://www.npmjs.com/package/@stanislas-poisson/js-dev-tools',
+    )
+    expect(site.author).toEqual({
+      name: 'Stanislas Poisson',
+      url: 'https://stanislas-poisson.fr',
+    })
+    expect(site.license).toBe('MIT')
+    expect(JSON.stringify(site)).not.toContain('@the-white-rabbits')
+    expect(pages.get('index.md')).toContain(
+      '(https://github.com/Stanislas-Poisson/js-dev-tools/releases)',
+    )
+  })
+
   it('has a page for the home and one for each tool', () => {
     expect([...pages.keys()].sort()).toEqual(
       [
@@ -82,6 +100,50 @@ describe('the documentation of the package', async () => {
 
       expect(table).not.toMatch(/\n\n/)
     }
+  })
+
+  it('opens every link to another site in a new tab, safely', () => {
+    for (const [name, text] of pages) {
+      if (!name.startsWith('tools/')) continue
+      const links = [...text.matchAll(/<a href="(https?:[^"]*)"([^>]*)>/g)]
+
+      expect(links.length).toBeGreaterThan(0)
+      for (const [, , attributes] of links) {
+        expect(attributes).toContain('target="_blank" rel="noopener"')
+        expect(attributes).not.toContain('noreferrer')
+      }
+      // The screen readers are told that the link opens in a new tab.
+      expect(
+        text.split('(opens in a new tab)').length - 1,
+      ).toBeGreaterThanOrEqual(links.length)
+    }
+  })
+
+  it('names each table, and each folded value, for the screen readers', () => {
+    const page = pages.get('tools/stylelint.md')
+
+    expect(page).toContain(
+      '<caption class="sr-only">Stylelint settings of @stanislas-poisson/js-dev-tools</caption>',
+    )
+    expect(page).toContain(
+      '<summary aria-label="Show the value of order/properties-order, 2 items">2 items</summary>',
+    )
+  })
+
+  it('gives each setting a heading with a unique id, so that the search leads to the setting', () => {
+    for (const [name, text] of pages) {
+      if (!name.startsWith('tools/')) continue
+      const ids = [
+        ...text.matchAll(/<h3 id="([^"]+)" class="setting-name">/g),
+      ].map((match) => match[1])
+      const rows = text.split('<tr>').length - 2
+
+      expect(ids.length).toBe(rows)
+      expect(new Set(ids).size).toBe(ids.length)
+    }
+    expect(pages.get('tools/eslint.md')).toContain(
+      '<h3 id="eqeqeq" class="setting-name">',
+    )
   })
 
   it('keeps the indentation of a long value, and the comments of the groups of the properties', () => {

@@ -20,13 +20,20 @@ export const onRequest = defineRouteMiddleware((context) => {
     // The path of the page inside its version, with a single slash between the parts.
     const base = `${root}${folder}`
     const { pathname } = context.url
-    const page = (pathname.startsWith(base) ? pathname.slice(base.length) : '').replace(/\/+/g, '/').replace(/^\//, '')
-    const canonical = head.find((entry) => entry.tag === 'link' && entry.attrs?.rel === 'canonical')
+    const page = (pathname.startsWith(base) ? pathname.slice(base.length) : '')
+      .replace(/\/+/g, '/')
+      .replace(/^\//, '')
+    const canonical = head.find(
+      (entry) => entry.tag === 'link' && entry.attrs?.rel === 'canonical',
+    )
     if (canonical?.attrs) {
       canonical.attrs.href = new URL(`${root}${page}`, origin).href
     }
     return
   }
 
-  head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } })
+  head.push({
+    tag: 'meta',
+    attrs: { name: 'robots', content: 'noindex, follow' },
+  })
 })

@@ -1,10 +1,12 @@
 import starlight from '@astrojs/starlight'
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
+import { readFileSync } from 'node:fs'
 import rehypeExternalLinks from 'rehype-external-links'
 
 // The name and the description come from the package: src/site.json is written by scripts/generate.mjs.
-const site = JSON.parse(readFileSync(new URL('./src/site.json', import.meta.url), 'utf8'))
+const site = JSON.parse(
+  readFileSync(new URL('./src/site.json', import.meta.url), 'utf8'),
+)
 
 // Where the site is served ("/" on a domain, "/js-dev-tools/" on GitHub Pages), and the folder of this version in it
 // ("" for the latest, "1.2.3/" for a release, "next/" for main).
@@ -21,7 +23,12 @@ export default defineConfig({
           target: '_blank',
           rel: ['noopener'],
           // Read by the screen readers, hidden on the screen.
-          content: { type: 'element', tagName: 'span', properties: { className: ['sr-only'], dataPagefindIgnore: '' }, children: [{ type: 'text', value: ' (opens in a new tab)' }] },
+          content: {
+            type: 'element',
+            tagName: 'span',
+            properties: { className: ['sr-only'], dataPagefindIgnore: '' },
+            children: [{ type: 'text', value: ' (opens in a new tab)' }],
+          },
         },
       ],
     ],
@@ -31,11 +38,17 @@ export default defineConfig({
   outDir: process.env.DOCS_OUT ?? './dist',
   vite: {
     define: {
-      'import.meta.env.PUBLIC_DOCS_VERSION': JSON.stringify(process.env.DOCS_VERSION ?? site.version),
+      'import.meta.env.PUBLIC_DOCS_VERSION': JSON.stringify(
+        process.env.DOCS_VERSION ?? site.version,
+      ),
       'import.meta.env.PUBLIC_DOCS_ROOT': JSON.stringify(siteRoot),
       'import.meta.env.PUBLIC_DOCS_FOLDER': JSON.stringify(folder),
-      'import.meta.env.PUBLIC_DOCS_LATEST': JSON.stringify(process.env.DOCS_LATEST ?? ''),
-      'import.meta.env.PUBLIC_DOCS_SITE_URL': JSON.stringify(process.env.DOCS_SITE_URL ?? 'https://stanislas-poisson.github.io'),
+      'import.meta.env.PUBLIC_DOCS_LATEST': JSON.stringify(
+        process.env.DOCS_LATEST ?? '',
+      ),
+      'import.meta.env.PUBLIC_DOCS_SITE_URL': JSON.stringify(
+        process.env.DOCS_SITE_URL ?? 'https://stanislas-poisson.github.io',
+      ),
     },
   },
   integrations: [
@@ -52,7 +65,10 @@ export default defineConfig({
       },
       routeMiddleware: './src/route-middleware.ts',
       customCss: ['./src/styles/custom.css'],
-      sidebar: [{ label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] }],
+      sidebar: [
+        { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
+        { label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] },
+      ],
     }),
   ],
 })

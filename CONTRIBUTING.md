@@ -42,8 +42,9 @@ The `ci` check runs the same commands and must pass before a change reaches `dev
 
 Reserved to the maintainer. Tags are plain `X.Y.Z`, signed, and made on `main` only.
 
-1. Merge `develop` into `main` with a pull request, and wait for the CI of `main`.
-2. Tag the merge commit and push the tag:
+1. Raise the version in `package.json` and `package-lock.json` with a `chore(release): X.Y.Z` pull request into `develop`: the `Release` workflow fails when `package.json` does not hold the version of the tag.
+2. Merge `develop` into `main` with a pull request, and wait for the CI of `main`.
+3. Tag the merge commit and push the tag:
 
    ```bash
    git checkout main && git pull
@@ -51,8 +52,9 @@ Reserved to the maintainer. Tags are plain `X.Y.Z`, signed, and made on `main` o
    git push origin 1.0.0
    ```
 
-3. The `Release` workflow checks that the tag is on `main` and that the CI passed on that commit, then creates the GitHub release. Its notes list the merged pull requests by label and give the `npm install` line.
-4. The workflow then publishes the version on npm, with the provenance of the build.
+4. The `Release` workflow checks that the tag is on `main` and that the CI passed on that commit, then creates the GitHub release. Its notes list the merged pull requests by label and give the `npm install` line.
+5. The workflow then publishes the version on npm, with the provenance of the build.
+6. The `Docs` workflow then rebuilds the documentation site: the new version is the root of the site once it has finished.
 
 ---
 

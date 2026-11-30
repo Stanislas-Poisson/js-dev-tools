@@ -66,11 +66,15 @@ The site lists every setting of every tool: its value, what it does, why the pac
 | `docs/data/reasons.json` | The reason why the package chose a setting. **This is the file to edit** to explain a choice. |
 | `docs/data/intros.json` | The paragraph that opens the page of each tool. |
 | `docs/data/annotations.json` | Names the groups that a long list is made of, so that each group gets a comment. |
+| `docs/data/site.json` | What the site says that `package.json` does not: the page the name of the author links to (his own site, not the GitHub profile of `package.json`). |
 
 - A reason is written as `tool.setting`, for example `eslint.eqeqeq`. A rule that a layer sets only for some files is written `eslint.no-console [files of the layer]`. A reason for a setting that does not exist makes the build fail.
 - Write the reason where the choice is made: in the same commit as the setting.
 - Try the site: in the Node image, `cd docs && npm ci && npm run build`, then serve `docs/dist`.
 - `docs/scripts/publish.sh` builds the site of every released version from its own tag, and of `main` as `next`; the latest is the root of the site. The `Docs` workflow runs it after each release. A tag without `docs/package.json` predates the documentation and is skipped.
+- The table of contents is a plain list of links: no entry is marked as the current one. Starlight marks the heading that reaches the top of the screen, which on a short page skips the last headings, so `custom.css` puts that mark aside.
+- A link to another site opens in a new tab (`rel="noopener noreferrer"`): the plugin `rehype-external-links` does it for the Markdown, the generator for the tables of the settings, and the components for the header and the footer.
+- Only the latest version is indexed, at the root of the site: the address of that version (`/3.2.0/…`) is the same page, so its canonical link points to the root, and the older versions and `next` stay readable but are `noindex` (`docs/src/route-middleware.ts`). The sitemap is the one of the root. The footer and the home page link to the repository and name the author, from `package.json` (never the email).
 - The pages, the assets and `docs/node_modules` are not committed, and `docs/` is not published to npm.
 
 ---

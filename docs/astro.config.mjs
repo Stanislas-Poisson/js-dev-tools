@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight'
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
+import rehypeExternalLinks from 'rehype-external-links'
 
 // The name and the description come from the package: src/site.json is written by scripts/generate.mjs.
 const site = JSON.parse(readFileSync(new URL('./src/site.json', import.meta.url), 'utf8'))
@@ -11,6 +12,20 @@ const siteRoot = process.env.DOCS_SITE_ROOT ?? '/'
 const folder = process.env.DOCS_FOLDER ?? ''
 
 export default defineConfig({
+  // A link to another site opens in a new tab, in the pages as well as in the tables of the settings.
+  markdown: {
+    rehypePlugins: [
+      [
+        rehypeExternalLinks,
+        {
+          target: '_blank',
+          rel: ['noopener'],
+          // Read by the screen readers, hidden on the screen.
+          content: { type: 'element', tagName: 'span', properties: { className: ['sr-only'], dataPagefindIgnore: '' }, children: [{ type: 'text', value: ' (opens in a new tab)' }] },
+        },
+      ],
+    ],
+  },
   site: process.env.DOCS_SITE_URL ?? 'https://stanislas-poisson.github.io',
   base: `${siteRoot}${folder}`,
   outDir: process.env.DOCS_OUT ?? './dist',
@@ -19,17 +34,24 @@ export default defineConfig({
       'import.meta.env.PUBLIC_DOCS_VERSION': JSON.stringify(process.env.DOCS_VERSION ?? site.version),
       'import.meta.env.PUBLIC_DOCS_ROOT': JSON.stringify(siteRoot),
       'import.meta.env.PUBLIC_DOCS_FOLDER': JSON.stringify(folder),
+      'import.meta.env.PUBLIC_DOCS_LATEST': JSON.stringify(process.env.DOCS_LATEST ?? ''),
+      'import.meta.env.PUBLIC_DOCS_SITE_URL': JSON.stringify(process.env.DOCS_SITE_URL ?? 'https://stanislas-poisson.github.io'),
     },
   },
   integrations: [
     starlight({
       title: site.title,
       description: site.description,
-      logo: { src: './src/assets/icon.svg', alt: site.title },
+      // Decorative: the title next to it says the same.
+      logo: { src: './src/assets/icon.svg', alt: '' },
       favicon: '/favicon.svg',
-      components: { ThemeSelect: './src/components/VersionSelect.astro' },
+      components: {
+        ThemeSelect: './src/components/VersionSelect.astro',
+        Footer: './src/components/Footer.astro',
+        SocialIcons: './src/components/RepositoryLink.astro',
+      },
+      routeMiddleware: './src/route-middleware.ts',
       customCss: ['./src/styles/custom.css'],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Stanislas-Poisson/js-dev-tools' }],
       sidebar: [{ label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] }],
     }),
   ],

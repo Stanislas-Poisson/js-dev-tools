@@ -132,7 +132,7 @@ setup() {
 
 @test "the documentation site has its generator, its data and its publication script" {
   for file in docs/package.json docs/package-lock.json docs/astro.config.mjs docs/scripts/extract.mjs docs/scripts/generate.mjs \
-    docs/scripts/publish.sh docs/data/reasons.json docs/data/intros.json docs/data/annotations.json docs/src/components/VersionSelect.astro; do
+    docs/scripts/publish.sh docs/src/route-middleware.ts docs/data/reasons.json docs/data/intros.json docs/data/annotations.json docs/src/components/VersionSelect.astro; do
     assert_file_exists "${PROJECT_ROOT}/${file}"
   done
 }
@@ -141,6 +141,29 @@ setup() {
   assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "workflows: [Release]"
   assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "bash docs/scripts/publish.sh"
   assert_file_contains "${PROJECT_ROOT}/.github/workflows/docs.yml" "DOCS_SITE_ROOT: /js-dev-tools/"
+}
+
+@test "only the latest version of the documentation is indexed, at the root of the site" {
+  assert_file_contains "${PROJECT_ROOT}/docs/src/route-middleware.ts" "canonical"
+  assert_file_contains "${PROJECT_ROOT}/docs/src/route-middleware.ts" "noindex"
+  assert_file_contains "${PROJECT_ROOT}/docs/astro.config.mjs" "routeMiddleware"
+}
+
+@test "the table of contents is a plain list of links, with no entry marked as the current one" {
+  assert_file_contains "${PROJECT_ROOT}/docs/src/styles/custom.css" "starlight-toc a[aria-current='true']"
+  assert_file_not_contains "${PROJECT_ROOT}/docs/src/components/Footer.astro" "<script>"
+}
+
+@test "the links to other sites open in a new tab" {
+  assert_file_contains "${PROJECT_ROOT}/docs/astro.config.mjs" "rehypeExternalLinks"
+  assert_file_contains "${PROJECT_ROOT}/docs/src/components/Footer.astro" 'target="_blank"'
+  assert_file_contains "${PROJECT_ROOT}/docs/src/components/RepositoryLink.astro" 'target="_blank"'
+}
+
+@test "the documentation says who made the package and links to the repository" {
+  assert_file_exists "${PROJECT_ROOT}/docs/src/components/Footer.astro"
+  assert_file_contains "${PROJECT_ROOT}/docs/src/components/Footer.astro" "Created by"
+  assert_file_contains "${PROJECT_ROOT}/docs/astro.config.mjs" "Footer"
 }
 
 @test "the generated pages and assets of the documentation are not committed, nor published to npm" {

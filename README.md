@@ -9,6 +9,7 @@
 [![Release][release-badge]][releases]
 [![npm][npm-badge]][npm]
 [![License][license-badge]][license]
+[![Docs][docs-badge]][docs]
 
 [![Node.js][node-badge]][node]
 [![ESLint][eslint-badge]][eslint]
@@ -44,52 +45,7 @@ The package installs ESLint and Prettier, with their plugins, and the plugins of
 
 ## Use
 
-<details>
-<summary>Configuration examples for each tool</summary>
-
-```js
-// eslint.config.js
-import base from '@stanislas-poisson/js-dev-tools/eslint'
-
-export default [...base, { rules: { 'no-console': 'warn' } }]
-```
-
-```js
-// prettier.config.js
-import base from '@stanislas-poisson/js-dev-tools/prettier'
-
-// Only what is specific to the project is written here.
-export default { ...base }
-```
-
-```js
-// stylelint.config.js
-import base from '@stanislas-poisson/js-dev-tools/stylelint'
-
-export default { ...base }
-```
-
-```js
-// vitest.config.js
-import { mergeConfig } from 'vitest/config'
-import base from '@stanislas-poisson/js-dev-tools/vitest'
-
-export default mergeConfig(base, { test: { environment: 'jsdom' } })
-```
-
-```json
-{
-  "extends": "@stanislas-poisson/js-dev-tools/tsconfig"
-}
-```
-
-```json
-{
-  "extends": "./node_modules/@stanislas-poisson/js-dev-tools/config/.markdownlint.json"
-}
-```
-
-</details>
+A project imports the base from the entry point of each tool (table above) and writes only what is its own. The examples for each tool, and the way to change the order of the Stylelint properties, are in the guide [Changing the base](https://stanislas-poisson.github.io/js-dev-tools/guides/changing-the-base/).
 
 ## Files for the editor
 
@@ -119,20 +75,9 @@ Add the rules of the project to the copied file (see [Use](#use)). An ignore fil
 
 </details>
 
-## What the base sets
-
-| Tool | Main settings |
-| :--- | :--- |
-| Prettier | 80 columns (its default), 2 spaces, no semicolons, single quotes, trailing commas everywhere (none in JSON), `.vue` script and style not indented; plugins sort the imports and format Blade and PHP files |
-| ESLint | Recommended rules, Vue and TypeScript rules, no yoda conditions; the format is left to Prettier |
-| Stylelint | Standard SCSS, Vue and HTML rules; properties in a fixed order (positioning, layout, box model, typography, visual, animations, miscellaneous; sides clockwise, then block before inline), the others last in alphabetical order. A project changes the order with `createStylelintConfig` (see the [handbook][handbook-configs]) |
-| Vitest | No globals (import `describe`, `it` and `expect` from `vitest`), reports in `coverage/`, 75 % minimum of coverage and 90 % as the good level |
-| TypeScript | Strict, with the checks of `tsc --init` (unchecked indexed access, isolated modules, verbatim module syntax), target ES2025, for a bundler, default libraries (DOM included) |
-| markdownlint | Default rules, without a line length limit |
-
 ## Documentation
 
-Every option of every tool, with its value and the reason for it, is in the [handbook][handbook-configs]. The conventions of the commits, the branches and the releases are in the [handbook][handbook-policies] too.
+Every option of every tool, with its value, what it does and the reason for it, is on the [documentation site][docs], for each released version, with the guide to change the base. The conventions of the commits, the branches and the releases are in the [handbook][handbook-policies] too.
 
 ## For the zairakai projects
 
@@ -177,5 +122,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 [typescript-badge]: https://img.shields.io/badge/types-typescript-3178C6.svg?logo=typescript
 [typescript]: https://www.typescriptlang.org
 [stats-card]: https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/projects/stanislas-js-dev-tools.svg
-[handbook-configs]: https://gitlab.com/zairakai/handbook/-/blob/main/packages/js-dev-tools/configs.md
+[docs-badge]: https://img.shields.io/badge/docs-online-blue
+[docs]: https://stanislas-poisson.github.io/js-dev-tools/
 [handbook-policies]: https://gitlab.com/zairakai/handbook/-/blob/main/policies/git-rules.md

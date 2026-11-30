@@ -84,7 +84,12 @@ export async function extract(root, { dataDir, highlight = plainHighlight, lates
   const reasons = readJson(join(dataDir, 'reasons.json'))
   const intros = readJson(join(dataDir, 'intros.json'))
   const annotations = readJson(join(dataDir, 'annotations.json'))
+  // What the site says about itself and that package.json does not: for now the page the name of the author links to.
+  const siteData = existsSync(join(dataDir, 'site.json')) ? readJson(join(dataDir, 'site.json')) : {}
   const display = displayName(root, manifest)
+  const repositoryUrl = String(manifest.repository?.url ?? manifest.repository ?? '')
+    .replace(/^git\+/, '')
+    .replace(/\.git$/, '')
 
   const modules = (name) => import(pathToFileURL(join(root, 'node_modules', name)).href)
   const load = async (file) => (await import(pathToFileURL(join(root, file)).href)).default
@@ -274,13 +279,14 @@ export async function extract(root, { dataDir, highlight = plainHighlight, lates
   }
 
   const folded = (row) => {
+    const name = escapeHtml(row.label ?? row.path)
     const value = row.value
     const hint = Array.isArray(value)
       ? `${value.length} items`
       : value !== null && typeof value === 'object'
         ? `${Object.keys(value).length} keys`
         : `${String(value).length} characters`
-    return `<details><summary>${hint}</summary>${row.html}</details>`
+    return `<details><summary aria-label="Show the value of ${name}, ${hint}">${hint}</summary>${row.html}</details>`
   }
   // The table of the settings is raw HTML: Markdown would collapse the indentation of a value and turn its quotes into
   // typographic ones. No blank line inside, or the block ends.
@@ -303,14 +309,24 @@ export async function extract(root, { dataDir, highlight = plainHighlight, lates
     const all = rows.filter((row) => row.tool === tool)
     const own = all.filter((row) => !row.compat)
     const compat = all.filter((row) => row.compat)
-    const lines = own.map((row) => {
+    // The id of the heading of a setting: unique in the page (a rule can be set by several layers).
+  const seen = new Map()
+  const idOf = (row) => {
+    const base = String(row.path).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    const count = (seen.get(base) ?? 0) + 1
+    seen.set(base, count)
+    return count === 1 ? base : `${base}-${count}`
+  }
+  const lines = own.map((row) => {
       const text = show(row.value)
       const value = text.length > LONG ? folded(row) : `<code>${html(text)}</code>`
       const name = html(row.label ?? row.path).replace(/<\/?code>/g, '')
-      const setting =
-        (row.url ? `<a href="${row.url}"><code>${name}</code></a>` : `<code>${name}</code>`) +
-        (row.scope && row.scope !== '*' ? `<br><small>in ${html(row.scope)}</small>` : '')
-      return `<tr><td>${setting}</td><td>${html(row.description)}</td><td>${value}</td><td>${html(row.reason)}</td></tr>`
+      const heading = row.url
+        ? `<a href="${row.url}" target="_blank" rel="noopener"><code>${name}</code><span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span></a>`
+        : `<code>${name}</code>`
+      // The scope stays out of the heading: the search lists the heading as the title of the result.
+      const scope = row.scope && row.scope !== '*' ? `<small>in ${html(row.scope)}</small>` : ''
+      return `<tr><td><h3 id="${idOf(row)}" class="setting-name">${heading}</h3>${scope}</td><td>${html(row.description)}</td><td>${value}</td><td>${html(row.reason)}</td></tr>`
     })
     const described = own.filter((row) => row.description).length
     const reasoned = own.filter((row) => row.reason).length
@@ -377,11 +393,15 @@ title: ${title} settings
 sidebar:
   label: ${title}
   order: ${toolNames.indexOf(tool) + 1}
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 2
 description: Every ${title} setting of ${manifest.name} ${version}, what it does, its value, the reason for it and the file that sets it.
 ${bannerFor()}---
 
 ${header}<div class="settings">
 <table>
+<caption class="sr-only">${title} settings of ${manifest.name}</caption>
 <thead><tr><th>Setting</th><th>What it does</th><th>Value</th><th>Why</th></tr></thead>
 <tbody>
 ${lines.join('\n')}
@@ -430,6 +450,13 @@ npm install --save-dev ${manifest.name}
 \`\`\`
 
 Requires Node.js ${String(manifest.engines?.node ?? '').replace('>=', '')} or later. This is the documentation of version **${version}**.
+
+## Links
+
+- [Source code on GitHub](${repositoryUrl})
+- [The package on npm](https://www.npmjs.com/package/${manifest.name})
+- [Releases](${repositoryUrl}/releases)
+- [Report a problem](${repositoryUrl}/issues)
 `,
   )
 
@@ -440,8 +467,24 @@ Requires Node.js ${String(manifest.engines?.node ?? '').replace('>=', '')} or la
     }
   }
 
+  // Who made the package and where it lives, from package.json. The email of the author is never published.
+  const author =
+    typeof manifest.author === 'string' ? /^([^<(]+?)\s*(?:<[^>]*>)?\s*(?:\(([^)]*)\))?\s*$/.exec(manifest.author) : null
+
   return {
-    site: { title: display, package: manifest.name, version: version, description: manifest.description },
+    site: {
+      title: display,
+      package: manifest.name,
+      version,
+      description: manifest.description,
+      repository: repositoryUrl,
+      npm: `https://www.npmjs.com/package/${manifest.name}`,
+      license: manifest.license ?? '',
+      author: {
+        name: author?.[1] ?? manifest.author?.name ?? '',
+        url: siteData.author?.url ?? author?.[2] ?? manifest.author?.url ?? '',
+      },
+    },
     rows,
     orphans,
     pages,

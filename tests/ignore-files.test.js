@@ -48,6 +48,6 @@ describe('the order of the ignore files', () => {
     expect(lines).toHaveLength(2)
     expect(folders).toEqual(sorted(folders))
     expect(files).toEqual(sorted(files))
-    expect(folders).toEqual(['/.github', '/assets', '/tests'])
+    expect(folders).toEqual(['/.github', '/assets', '/docs', '/tests'])
   })
 })

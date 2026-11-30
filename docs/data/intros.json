@@ -1,0 +1,20 @@
+{
+  "eslint": {
+    "about": "ESLint finds problems in JavaScript, TypeScript and Vue code before it runs: unused variables, loose comparisons, unsafe patterns. This package gives a flat configuration made of layers. Each layer applies to some files and adds rules, and the last one switches off every rule that Prettier already enforces, so that the two tools never disagree. A project spreads this configuration and adds its own rules after it."
+  },
+  "prettier": {
+    "about": "Prettier formats code the same way everywhere, so a review is about the change and not about the style. This package only sets what differs from the defaults of Prettier, which is why the list below is short. It adds plugins: one organizes the imports, the others format PHP and Blade files."
+  },
+  "stylelint": {
+    "about": "Stylelint finds errors and convention breaks in CSS, SCSS and the style blocks of Vue files. This package starts from the standard SCSS, Vue and HTML configurations, adds a few rules of its own, and imposes one order for the properties of a declaration (positioning, layout, box model, typography, visual, animations, then the others)."
+  },
+  "vitest": {
+    "about": "Vitest runs the tests. This package sets how the tests are written and measured: nothing is global (a test imports what it uses), the coverage report goes to one folder, and the run fails below a minimum of coverage."
+  },
+  "tsconfig": {
+    "about": "TypeScript checks the types of the project. This package is a base `tsconfig`: the strict checks of the compiler, and the module settings of a project that a bundler builds. A project extends it and only writes its paths and its folders."
+  },
+  "markdownlint": {
+    "about": "markdownlint checks the Markdown files: headings, lists, links, code blocks. The base keeps the default rules, has no limit for the length of a line, and changes a few rules: duplicate headings (only between siblings), the HTML elements that are allowed, and the style of the tables."
+  }
+}

@@ -47,6 +47,11 @@ build() {
     (cd docs && npm ci --no-audit --no-fund --silent)
     cd docs
     DOCS_VERSION="$2" DOCS_LATEST="$latest" DOCS_SITE_ROOT="$site_root" DOCS_FOLDER="$3" DOCS_OUT="$work/dist-$2-$3" npm run build --silent
+    # A build that is not one of production ships the warning of the search instead of the search.
+    if grep -rq "Search is only available in production builds" "$work/dist-$2-$3"; then
+      echo "docs: the site of $2 was not built for production (NODE_ENV)." >&2
+      exit 1
+    fi
     rm -rf "$4"
     mkdir -p "$4"
     cp -R "$work/dist-$2-$3/." "$4/"
@@ -80,6 +85,8 @@ else
   build "$work/next" next "" "$work/root"
 fi
 cp -R "$work/root/." "$out/"
+
+# The sitemap is the one of the build of the root: only the latest version is indexed, at the root of the site.
 
 # The selector reads this file: the latest first, then main, then the older versions.
 LATEST="$latest" VERSIONS="${versions[*]:-}" node -e '

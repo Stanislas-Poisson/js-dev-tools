@@ -5,12 +5,14 @@
   "description": "The documentation site of @stanislas-poisson/js-dev-tools, generated from the configuration of the package.",
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "build": "node scripts/generate.mjs && astro build",
+    "build": "node scripts/generate.mjs && NODE_ENV=production astro build",
     "dev": "node scripts/generate.mjs && astro dev"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.13",
+    "rehype-external-links": "3.0.0",
     "shiki": "4.6.0"
   }
 }

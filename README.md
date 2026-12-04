@@ -94,7 +94,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 
 ## Statistics
 
-![Statistics of js-dev-tools][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p>
+  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/projects/stanislas-js-dev-tools.svg" width="420" alt="Statistics of js-dev-tools" />
+  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/charts/projects/stanislas-js-dev-tools/activity.svg" width="420" alt="Activity of js-dev-tools" />
+  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/charts/projects/stanislas-js-dev-tools/punch-card.svg" width="420" alt="Punch card of js-dev-tools" />
+  <img src="https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/charts/projects/stanislas-js-dev-tools/releases.svg" width="420" alt="Releases of js-dev-tools" />
+</p>
+
+</details>
 
 ## License
 
@@ -121,7 +131,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 [vitest]: https://vitest.dev
 [typescript-badge]: https://img.shields.io/badge/types-typescript-3178C6.svg?logo=typescript
 [typescript]: https://www.typescriptlang.org
-[stats-card]: https://raw.githubusercontent.com/Stanislas-Poisson/Stanislas-Poisson/main/assets/projects/stanislas-js-dev-tools.svg
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
 [docs]: https://stanislas-poisson.github.io/js-dev-tools/
 [handbook-policies]: https://gitlab.com/zairakai/handbook/-/blob/main/policies/git-rules.md

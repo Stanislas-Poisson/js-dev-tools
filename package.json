@@ -137,6 +137,6 @@
     },
     "brace-expansion": "5.0.12",
     "katex": "0.18.11",
-    "minimatch": "11.0.6"
+    "minimatch": "11.0.10"
   }
 }

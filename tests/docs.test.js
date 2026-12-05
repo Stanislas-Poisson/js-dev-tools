@@ -92,7 +92,9 @@ describe('the documentation of the package', async () => {
 
   it('writes the table of the settings as HTML with no blank line, which Markdown would break', () => {
     for (const [name, text] of pages) {
-      if (!name.startsWith('tools/')) continue
+      if (!name.startsWith('tools/')) {
+        continue
+      }
       const table = text.slice(
         text.indexOf('<div class="settings">'),
         text.indexOf('</div>'),
@@ -104,7 +106,9 @@ describe('the documentation of the package', async () => {
 
   it('opens every link to another site in a new tab, safely', () => {
     for (const [name, text] of pages) {
-      if (!name.startsWith('tools/')) continue
+      if (!name.startsWith('tools/')) {
+        continue
+      }
       const links = [...text.matchAll(/<a href="(https?:[^"]*)"([^>]*)>/g)]
 
       expect(links.length).toBeGreaterThan(0)
@@ -132,7 +136,9 @@ describe('the documentation of the package', async () => {
 
   it('gives each setting a heading with a unique id, so that the search leads to the setting', () => {
     for (const [name, text] of pages) {
-      if (!name.startsWith('tools/')) continue
+      if (!name.startsWith('tools/')) {
+        continue
+      }
       const ids = [
         ...text.matchAll(/<h3 id="([^"]+)" class="setting-name">/g),
       ].map((match) => match[1])

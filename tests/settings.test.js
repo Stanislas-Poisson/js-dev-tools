@@ -68,7 +68,9 @@ describe('the ignore lists', () => {
   ]
 
   it('ignore the same folders in every tool', () => {
-    const eslint = eslintConfig.at(-2).ignores
+    const eslint = eslintConfig.findLast(
+      (block) => block.ignores && !block.files && !block.rules,
+    ).ignores
 
     for (const folder of folders) {
       expect(eslint, `ESLint: ${folder}`).toContain(`${folder}/**`)

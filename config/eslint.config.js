@@ -74,7 +74,6 @@ export default [
           null: 'ignore',
         },
       ],
-      curly: ['error', 'all'],
       'prefer-const': 'error',
       'no-var': 'error',
       'object-shorthand': 'error',
@@ -225,6 +224,18 @@ export default [
     ],
   },
 
-  // Prettier: must be last to disable all formatting rules
+  // Prettier: must come after the rules that format, to disable them
   eslintConfigPrettier,
+
+  // After Prettier on purpose: it turns these off as "special" rules. They are about the reading of the code (a block
+  // that always has its braces, a blank line before a return), not about the formatting that Prettier owns.
+  {
+    rules: {
+      curly: ['error', 'all'],
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' },
+      ],
+    },
+  },
 ]
